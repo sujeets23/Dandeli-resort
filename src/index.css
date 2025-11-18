@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 42 25% 97%;
+    --foreground: 150 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 150 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 30% 15%;
+
+    --primary: 158 64% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 195 85% 41%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 42 20% 92%;
+    --muted-foreground: 150 15% 45%;
+
+    --accent: 28 75% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 42 15% 85%;
+    --input: 42 15% 85%;
+    --ring: 158 64% 25%;
+
+    --radius: 0.75rem;
+
+    /* Nature-inspired gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(158 64% 25%) 0%, hsl(158 64% 35%) 100%);
+    --gradient-overlay: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.6) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(42 25% 98%) 100%);
+    
+    /* Premium shadows */
+    --shadow-soft: 0 2px 8px -2px hsl(150 30% 15% / 0.1);
+    --shadow-medium: 0 8px 24px -4px hsl(150 30% 15% / 0.15);
+    --shadow-large: 0 16px 48px -8px hsl(150 30% 15% / 0.2);
+    
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 150 30% 8%;
+    --foreground: 42 25% 95%;
+
+    --card: 150 25% 12%;
+    --card-foreground: 42 25% 95%;
+
+    --popover: 150 25% 12%;
+    --popover-foreground: 42 25% 95%;
+
+    --primary: 158 64% 45%;
+    --primary-foreground: 150 30% 8%;
+
+    --secondary: 195 70% 35%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 150 20% 20%;
+    --muted-foreground: 42 15% 60%;
+
+    --accent: 28 75% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 20% 20%;
+    --input: 150 20% 20%;
+    --ring: 158 64% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .parallax {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .slide-up {
+    animation: slideUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .dark .glass-effect {
+    background: rgba(20, 40, 30, 0.95);
+  }
+}
